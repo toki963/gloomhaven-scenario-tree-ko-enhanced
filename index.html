@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>글룸헤이븐 시나리오 트리</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="scenario-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="scenario-drawer" id="scenario-drawer">
+    <div class="select-wrap">
+      <input id="scenario-picker" type="search" placeholder="시나리오 선택" autocomplete="off" aria-label="시나리오 선택">
+      <button class="clear-button" id="clear-selection" aria-label="선택 지우기" title="선택 지우기">×</button>
+      <div class="scenario-options" id="scenario-options" role="listbox" aria-label="시나리오 목록"></div>
+    </div>
+    <div class="tabbar" role="tablist">
+      <button class="tab-button active" id="info-tab" role="tab" aria-selected="true">시나리오 정보</button>
+      <button class="data-button" id="import-export-open" type="button" title="진행 데이터 가져오기 또는 내보내기">데이터</button>
+      <button class="theme-button" id="theme-toggle" aria-label="다크 모드 전환" title="다크 모드 전환">다크 모드</button>
+    </div>
+    <div class="drawer-scroll">
+      <section id="scenario-info" class="info-view" aria-label="시나리오 정보">
+        <p class="empty-selection">시나리오를 선택해 정보를 확인하세요.</p>
+      </section>
+      <div class="drawer-foot"><span class="cookie-mark">●</span><span>진행 상태와 설정은 이 브라우저에 저장됩니다.</span></div>
+    </div>
+  </aside>
+  <main class="map-area" id="map-area" aria-label="시나리오 지도">
+    <div class="map-viewport" id="map-viewport">
+      <svg id="scenario-map" role="img" aria-label="글룸헤이븐 시나리오 연결 지도"></svg>
+    </div>
+    <div class="map-tools" id="map-tools">
+      <button class="zoom-reset" id="zoom-reset" type="button" aria-label="확대 축소 초기화" title="확대 축소 초기화"><span id="zoom-readout">100%</span></button>
+      <section id="key-view" class="key-view map-legend" aria-label="범례">
+        <div class="key-row"><i class="key-dot incomplete"></i><span>미완료</span></div><div class="key-row"><i class="key-dot attempted"></i><span>시도함</span></div><div class="key-row"><i class="key-dot complete"></i><span>완료</span></div><div class="key-row"><i class="key-dot blocked"></i><span>차단</span></div><div class="key-row"><i class="key-dot requirements"></i><span>요구 조건 미충족</span></div>
+        <div class="key-row key-link"><i class="key-line unlocks"></i><span>해금함</span></div><div class="key-row key-link"><i class="key-line links"></i><span>연결됨</span></div><div class="key-row key-link"><i class="key-line blocks"></i><span>차단 관계</span></div><div class="key-row key-link"><i class="key-line required-by"></i><span>이 시나리오를 요구함</span></div>
+      </section>
+    </div>
+    <button class="center-button" id="center-map" aria-label="지도 중심 맞춤" title="지도 중심 맞춤">↕</button>
+  </main>
+  <dialog id="import-export-dialog" class="transfer-dialog">
+    <div class="transfer-toolbar"><span>가져오기 / 내보내기</span><button id="import-export-close" type="button" aria-label="닫기">×</button></div>
+    <div class="transfer-content">
+      <p>진행 상황은 이 브라우저에 자동 저장됩니다. 아래 JSON을 복사해 백업하거나 다른 브라우저로 옮길 수 있습니다.</p>
+      <p>가져오려면 JSON을 붙여넣고 가져오기 버튼을 누르세요. 현재 진행 상황과 메모가 바뀝니다.</p>
+      <label for="import-export-text">Import / Export</label>
+      <textarea id="import-export-text" spellcheck="false" aria-label="진행 데이터 JSON"></textarea>
+      <div class="transfer-error" id="import-export-error" role="alert"></div>
+      <div class="transfer-actions"><button class="material-button" id="import-export-copy" type="button">복사</button><button class="save-notes" id="import-export-import" type="button">가져오기</button></div>
+    </div>
+  </dialog>
+  <dialog id="scenario-pages" class="pages-dialog">
+    <div class="pages-toolbar"><span id="pages-heading">시나리오 페이지</span><button id="close-pages" aria-label="닫기">×</button></div>
+    <article id="pages-body" class="pages-body"></article>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
